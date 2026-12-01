@@ -1,3 +1,5 @@
+'use client'
+
 import { navItems } from "@/utils/navigation"
 import tw from "@/utils/tw";
 import Link from "next/link"
@@ -8,6 +10,7 @@ const isActive = (pathname:string, href:string) =>
 
 function Header() {
 
+  
   // const { pathname } = useRouter();
   const pathname = usePathname();
 

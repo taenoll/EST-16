@@ -1,8 +1,8 @@
-
 import { fetchPhotos } from "@/utils/photos"
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
+
 
 export const metadata:Metadata = {
   title: 'VISTA | Photos'
@@ -18,13 +18,14 @@ async function Page() {
         data.map((p,i)=> (
           <li key={p.id} className="mb-4">
             <Link href={`/photos/${p.id}`}>
-              <Image
+              <Image 
                 src={p.download_url}
                 alt={p.author}
                 width={300}
                 height={200}
                 sizes="50vw"
-                loading={i < 2 ? 'eager' : 'lazy'}
+                loading={ i < 2 ? 'eager' : 'lazy'} // 이미지 많을 때 List 
+                // preload // 상세페이지에 가장 큰 이미지가 1개 있을 때  Largest Contentful Paint
                 className="w-full h-auto"
               />
             </Link>
