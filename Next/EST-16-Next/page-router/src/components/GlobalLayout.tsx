@@ -11,12 +11,18 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollSmoother);
 
 function GlobalLayout({children}:{children: React.ReactNode}) {
 
+  
   useGSAP(()=>{
     ScrollSmoother.create({
       wrapper:'#smooth-wrapper',
       content:'#smooth-content',
+      smooth: 1.2,
+      effects: true,
+      normalizeScroll: true,  // mobile 호환성
+      ignoreMobileResize: true // 모바일에서는 resize 이벤트 무시
     })
   })
+
 
   return (
     <>

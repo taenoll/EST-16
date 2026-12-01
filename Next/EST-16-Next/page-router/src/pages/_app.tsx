@@ -1,11 +1,12 @@
-
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
-import type { NextPage } from "next";
-import type { ReactElement, ReactNode } from "react";
-import GlobalLayout from "@/components/GlobalLayout";
+import GlobalLayout from "../components/GlobalLayout";
+import { NextPage } from "next";
+import { ReactElement, ReactNode } from "react";
 
-// global layout settings
+
+// global layout settings 
+
 
 export type NextPageWithLayout<P = object> = NextPage<P> & {
   getLayout?: (page: ReactElement) => ReactNode
