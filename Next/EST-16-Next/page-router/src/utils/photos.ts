@@ -17,3 +17,10 @@ export async function fetchPhotoById (id:string):Promise<Photo | null>{
   if(!res.ok) throw new Error(`photos fetch fail: ${res.status}`);
   return res.json();
 }
+
+
+export async function getRandomPhotos(count = 10):Promise<string[]>{
+  return Promise.all(
+    Array.from({length:count}, () => fetch(`${BASE}/400/300`).then((res)=>res.url))
+  )
+}
