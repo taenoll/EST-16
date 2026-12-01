@@ -1,7 +1,9 @@
+import Header from "@/Components/Header";
 import "./globals.css";
 
 
 import type { Metadata } from "next"
+import Footer from "@/Components/Footer";
 
 
 export const metadata:Metadata = {
@@ -11,10 +13,15 @@ export const metadata:Metadata = {
 }
 
 
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko-KR" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Header></Header>
+        <main className="flex-1">{children}</main>
+        <Footer></Footer>
+      </body>
     </html>
   );
 }

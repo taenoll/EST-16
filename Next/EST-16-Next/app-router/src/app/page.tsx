@@ -1,14 +1,14 @@
-
-
 import type { Metadata } from "next"
 
 
 export const metadata:Metadata = {
-  title: 'VISTA | Login'
+  title: 'VISTA | Main'
 }
 
 
-function Home() {
+function Page() {
+
+  
   return (
     <div className="pb-10">
       <h1 className="text-center p-10">
@@ -19,4 +19,4 @@ function Home() {
     </div>
   )
 }
-export default Home
+export default Page
