@@ -1,14 +1,14 @@
-import "./globals.css"
+import "./globals.css";
+
 
 import type { Metadata } from "next"
 
 
 export const metadata:Metadata = {
-  title: 'VISTA | Login',
-  description:'다양한 작가들의 사진전을 한곳에서 관람하세요.'
+  title: 'VISTA',
+  description:'다양한 작가들의 사진전을 한곳에서 관람하세요.',
+  // openGraph
 }
-
-
 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
