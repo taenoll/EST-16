@@ -1,12 +1,7 @@
-'use client'
 
-import { navItems } from "@/utils/navigation"
-import tw from "@/utils/tw";
-import Link from "next/link"
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const isActive = (pathname:string, href:string) => 
-  href === '/' ? pathname === '/' : pathname.startsWith(href);
 
 function Header() {
 
@@ -21,27 +16,7 @@ function Header() {
       </h1>
       <nav>
         <h2 className="sr-only">메인 메뉴</h2>
-        <ul className="flex gap-3 text-xs">
-          {
-            navItems.map(({href, label}) => {
-              const active = isActive(pathname, href);
-              return (
-                <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
-                  className={
-                    tw(
-                      "hover:text-red-400 transition-colors font-bold",
-                      active && "text-red-500 underline"
-                    )
-                  }
-                >{label}</Link>
-              </li>
-              )
-            })
-          }
-        </ul>
+        
       </nav >
     </header>
   )

@@ -12,9 +12,9 @@ const BASE = 'https://picsum.photos'
 // block   데이터 다 받을 때까지 기다렸다가 한 번에                                getServerSideProps (진정한 상남자식)
 
 export async function fetchPhotos ():Promise<Photo[]> {
-  'use cache'
+  // 'use cache'
   // cacheLife({revalidate:60});
-  cacheLife('hours');
+  // cacheLife('hours');
 
   const res = await fetch(`${BASE}/v2/list?page=5&limit=10`);
   if(!res.ok) throw new Error(`photos fetch fail: ${res.status}`);
