@@ -22,7 +22,11 @@ export async function fetchPhotos ():Promise<Photo[]> {
 }
 
 
+
 export async function fetchPhotoById (id:string):Promise<Photo | null>{
+  'use cache'
+  cacheLife('days');
+  
    const res = await fetch(`${BASE}/id/${id}/info`);
   if(res.status === 404) return null;
   if(!res.ok) throw new Error(`photos fetch fail: ${res.status}`);
@@ -31,6 +35,9 @@ export async function fetchPhotoById (id:string):Promise<Photo | null>{
 
 
 export async function getRandomPhotos(count = 10):Promise<string[]>{
+  'use cache'
+  cacheLife({revalidate:10});
+  
   return Promise.all(
     Array.from({length:count}, () => fetch(`${BASE}/400/300`).then((res)=>res.url))
   )
@@ -38,7 +45,3 @@ export async function getRandomPhotos(count = 10):Promise<string[]>{
 
 
  
-
-
-
-
