@@ -1,16 +1,14 @@
 import type { Metadata } from "next"
-import SearchForm from "./SearchForm"
-import { fetchPhotoById, fetchPhotos } from "@/utils/photos";
+import { fetchPhotos } from "@/utils/photos";
 import Link from "next/link";
 import Image from "next/image";
-
-
+import { Suspense } from "react";
+import Form from "next/form";
 
 
 export const metadata:Metadata = {
   title: 'VISTA | Search'
 }
-
 
 async function SearchResult ({searchParams}: Pick<PageProps<'/search'>,'searchParams'>) {
   const { q:raw } = await searchParams; // Promise 
@@ -20,7 +18,19 @@ async function SearchResult ({searchParams}: Pick<PageProps<'/search'>,'searchPa
   const result = q ? list.filter((p)=> p.author.toLowerCase().includes(q.toLowerCase())) : []
 
   return (
-    <div className="px-4">
+   <>
+      <Form action={'/search'} className="border border-gray-600 p-2 m-4 rounded flex justify-center">
+        <label htmlFor="search" className="sr-only">작가 이름</label>
+        <input
+          type="search"
+          id="search"
+          className="border border-red-400 rounded indent-2"
+          name="q"
+          defaultValue={q}
+        />
+        <button type="submit" className="bg-blue-500 px-2 py-1 ml-2 rounded text-white">검색</button>
+      </Form>
+     <div className="px-4">
       {
         q && (
           <p>
@@ -29,31 +39,38 @@ async function SearchResult ({searchParams}: Pick<PageProps<'/search'>,'searchPa
         )
       }
       <ul className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
-        <li>
-          <Link href={''}>
-            <Image 
-
-            />
-          </Link>
-          <span>Photo by {p.author}</span>
-        </li>
+        {
+          result.map((p)=>(
+            <li key={p.id} className="bg-black">
+              <Link href={`/photos/${p.id}`} aria-label={`Go To Photo ${p.id}`}>
+                <Image 
+                  src={p.download_url}
+                  alt={p.author}
+                  width={400}
+                  height={300}
+                  className="w-full h-auto"
+                />
+              </Link>
+              <span className="block px-2 py-1 text-white/90 truncate">Photo by {p.author}</span>
+            </li>
+          ))
+        }
       </ul>
     </div>
+   </>
 
   )
-
 }
 
 
 
 
-
-
-function page() {
+function page({searchParams}: PageProps<'/search'>) {
   return (
     <>
-      <SearchForm />
-      <SearchResult />
+      <Suspense fallback={ <p className="p-4">검색 중....</p>}>
+        <SearchResult searchParams={searchParams}/>
+      </Suspense>
     </>
   )
 }

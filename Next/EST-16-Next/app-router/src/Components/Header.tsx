@@ -1,13 +1,11 @@
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import ActiveNavList from "./ActiveNavList";
+import { Suspense } from "react";
+import NavList from "./NavList"
 
 
 function Header() {
 
-  
-  // const { pathname } = useRouter();
-  const pathname = usePathname();
 
   return (
     <header className="bg-white text-slate-600 flex justify-between px-4 py-2 items-center">
@@ -16,7 +14,9 @@ function Header() {
       </h1>
       <nav>
         <h2 className="sr-only">메인 메뉴</h2>
-        
+        <Suspense fallback={<NavList pathname="" />}>
+          <ActiveNavList />
+        </Suspense>
       </nav >
     </header>
   )
