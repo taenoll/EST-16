@@ -1,5 +1,5 @@
 import { Photo } from "@/types/photo";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 
 const BASE = 'https://picsum.photos'
@@ -34,14 +34,16 @@ export async function fetchPhotoById (id:string):Promise<Photo | null>{
 }
 
 // App router의 서버 컴포넌트는 한 번 그리는 동안 같은 주소의 fetch를 한 번으로 합칩니다.
-// 요청 중복제거 (abort), 레이아웃과 페이지에서 같은 데이터를 부를 때 요청을 아끼기 위해
-
+// 요청 중복제거 (abort), 레이아웃과 페이지에서 같은 데이터를 부를 때 요청을 아끼기 위해 
 
 export async function getRandomPhotos(count = 10):Promise<string[]>{
   'use cache'
-  cacheLife({revalidate:10});
+  cacheLife({revalidate: 10 });
+  cacheTag('home-photos') // 버튼으로 지금 바로 갱신할 때 쓸 이름표 
+
 
   return Promise.all(
+    // Array.from({ length: count }, () => fetch(`${BASE}/400/300`).then((res) => res.url)),
     Array.from({ length: count }, (_, i) =>
       fetch(`${BASE}/400/300?random=${i}`).then((res) => res.url),
     ),
